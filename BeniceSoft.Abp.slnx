@@ -5,18 +5,13 @@
     <Platform Name="x86" />
   </Configurations>
   <Folder Name="/docs/">
-    <File Path="docs/Core.md" />
-    <File Path="docs/HTTP与发现.md" />
     <File Path="docs/使用说明.md" />
-    <File Path="docs/分库分表使用指南.md" />
-    <File Path="docs/动态查询.md" />
-    <File Path="docs/变更审计.md" />
+    <File Path="docs/包与版本.md" />
     <File Path="docs/声明式能力.md" />
     <File Path="docs/宿主接入.md" />
     <File Path="docs/数据访问.md" />
     <File Path="docs/文件与对象存储.md" />
     <File Path="docs/消息与事务.md" />
-    <File Path="docs/认证与数据权限.md" />
     <File Path="docs/领域与应用服务.md" />
   </Folder>
   <Folder Name="/samples/">
@@ -78,11 +73,11 @@
     <Project Path="src/BeniceSoft.Abp.Extensions.DynamicQuery.EfCore/BeniceSoft.Abp.Extensions.DynamicQuery.EfCore.csproj" />
     <Project Path="src/BeniceSoft.Abp.Extensions.DynamicQuery.Sql/BeniceSoft.Abp.Extensions.DynamicQuery.Sql.csproj" />
     <Project Path="src/BeniceSoft.Abp.Extensions.Emailing/BeniceSoft.Abp.Extensions.Emailing.csproj" />
-    <Project Path="src/BeniceSoft.Abp.Extensions.OpenTelemetry/BeniceSoft.Abp.Extensions.OpenTelemetry.csproj" />
     <Project Path="src/BeniceSoft.Abp.Extensions.ObjectStorage.Abstractions/BeniceSoft.Abp.Extensions.ObjectStorage.Abstractions.csproj" />
     <Project Path="src/BeniceSoft.Abp.Extensions.ObjectStorage/BeniceSoft.Abp.Extensions.ObjectStorage.csproj" />
-    <Project Path="src/BeniceSoft.Abp.Extensions.RabbitMQ/BeniceSoft.Abp.Extensions.RabbitMQ.csproj" />
+    <Project Path="src/BeniceSoft.Abp.Extensions.OpenTelemetry/BeniceSoft.Abp.Extensions.OpenTelemetry.csproj" />
     <Project Path="src/BeniceSoft.Abp.Extensions.RabbitMQ.EntityFrameworkCore/BeniceSoft.Abp.Extensions.RabbitMQ.EntityFrameworkCore.csproj" />
+    <Project Path="src/BeniceSoft.Abp.Extensions.RabbitMQ/BeniceSoft.Abp.Extensions.RabbitMQ.csproj" />
     <Project Path="src/BeniceSoft.Abp.Extensions.RateLimiting.Abstractions/BeniceSoft.Abp.Extensions.RateLimiting.Abstractions.csproj" />
     <Project Path="src/BeniceSoft.Abp.Extensions.RateLimiting/BeniceSoft.Abp.Extensions.RateLimiting.csproj" />
     <Project Path="src/BeniceSoft.Abp.Extensions.Redis/BeniceSoft.Abp.Extensions.Redis.csproj" />
