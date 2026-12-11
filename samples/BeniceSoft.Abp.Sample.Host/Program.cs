@@ -26,6 +26,7 @@ public class Program
             .Enrich.FromLogContext()
             .ReadFrom.Configuration(configuration)
             .WriteTo.Console()
+            // 采集地址来自环境变量，本地见 Properties/launchSettings.json 的 sample-otlp
             .WriteTo.OtlpIfConfigured()
             .CreateLogger();
 
