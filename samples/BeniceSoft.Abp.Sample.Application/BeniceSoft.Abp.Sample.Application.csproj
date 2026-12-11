@@ -6,7 +6,6 @@
   </PropertyGroup>
   
   <ItemGroup>
-    <PackageReference Include="Mapster" />
     <PackageReference Include="Volo.Abp.BackgroundJobs.Abstractions" />
   </ItemGroup>
 

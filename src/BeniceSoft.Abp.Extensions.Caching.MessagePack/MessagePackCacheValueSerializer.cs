@@ -1,6 +1,5 @@
 using BeniceSoft.Abp.Extensions.Caching.Abstractions.Interfaces;
 using MessagePack;
-using MessagePack.Resolvers;
 using Volo.Abp.DependencyInjection;
 
 namespace BeniceSoft.Abp.Extensions.Caching.MessagePack;
@@ -9,7 +8,12 @@ namespace BeniceSoft.Abp.Extensions.Caching.MessagePack;
 [Dependency(ReplaceServices = true)]
 public class MessagePackCacheValueSerializer : ICacheValueSerializer, ISingletonDependency
 {
-    private static readonly MessagePackSerializerOptions Options = ContractlessStandardResolver.Options;
+    private static readonly MessagePackSerializerOptions Options = new(
+        new MessagePackFormatterResolver(MessagePackFormatterFactory.Default.WithContractless())
+        {
+            ValidateNullableAnnotations = false,
+            ValidateRequiredMembers = false
+        });
 
     public string Name => "MessagePack";
 

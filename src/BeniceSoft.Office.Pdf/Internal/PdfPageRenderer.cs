@@ -48,7 +48,8 @@ internal static class PdfPageRenderer
         canvas.DrawBitmap(
             source,
             new SKRect(left, top, left + width, top + height),
-            new SKRect(0, 0, width, height));
+            new SKRect(0, 0, width, height),
+            SKSamplingOptions.Default);
         return dest;
     }
 
@@ -61,7 +62,7 @@ internal static class PdfPageRenderer
 
         using var converted = new SKBitmap(bitmap.Width, bitmap.Height, SKColorType.Bgra8888, SKAlphaType.Premul);
         using var canvas = new SKCanvas(converted);
-        canvas.DrawBitmap(bitmap, 0, 0);
+        canvas.DrawBitmap(bitmap, 0, 0, SKSamplingOptions.Default);
         return CopyPacked(converted);
     }
 
