@@ -51,9 +51,9 @@ public class EfCoreQueryableWrapper<TEntity> : IQueryableWrapper<TEntity> where 
         return this;
     }
 
-    public IQueryableWrapper<TEntity> OrderByDynamic(IDynamicOrderByRequest? request)
+    public IQueryableWrapper<TEntity> OrderByDynamic(IEnumerable<DynamicOrderBy>? orderBys)
     {
-        _queryable = _queryable.OrderByDynamic(request);
+        _queryable = _queryable.OrderByDynamic(orderBys);
         return this;
     }
 

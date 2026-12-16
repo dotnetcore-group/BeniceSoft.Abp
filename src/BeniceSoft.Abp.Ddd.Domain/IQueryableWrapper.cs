@@ -41,9 +41,9 @@ public interface IQueryableWrapper<TEntity> where TEntity : class
     /// <summary>
     /// 动态排序
     /// </summary>
-    /// <param name="request"></param>
+    /// <param name="orderBys">排序字段列表</param>
     /// <returns></returns>
-    IQueryableWrapper<TEntity> OrderByDynamic(IDynamicOrderByRequest? request);
+    IQueryableWrapper<TEntity> OrderByDynamic(IEnumerable<DynamicOrderBy>? orderBys);
 
     /// <summary>
     /// 通过关键字查询
