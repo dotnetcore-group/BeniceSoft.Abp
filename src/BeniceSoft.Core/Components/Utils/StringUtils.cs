@@ -1,4 +1,3 @@
-using BeniceSoft.Core.Strategy;
 using System.Diagnostics.CodeAnalysis;
 using System.Security.Cryptography;
 using System.Text;
@@ -150,6 +149,14 @@ public static partial class StringUtils
     #region Encrypt And Decrypt
     private const string Hex36Char = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     private const string Base62Char = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    private const int SaltSize = 16;
+
+    private const int NonceSize = 12;
+
+    private const int TagSize = 16;
+
+    private const int HeaderSize = SaltSize + NonceSize + TagSize;
 
     private static string ObfuscateBaseChar(string key)
     {
@@ -313,19 +320,27 @@ public static partial class StringUtils
     /// <exception cref="ArgumentNullException"></exception>
     public static string Encrypt(string input, string key)
     {
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
 
-        using var aes = Aes.Create();
-        var keyBytes = Encoding.UTF8.GetBytes(key);
-        aes.Key = new HMACMD5(keyBytes).Hash(key);
-        aes.IV = aes.Key;
+        var plaintext = Encoding.UTF8.GetBytes(input);
+        var payload = new byte[HeaderSize + plaintext.Length];
 
-        using var encryptor = aes.CreateEncryptor();
-        var buffer = Encoding.UTF8.GetBytes(input);
-        var cipher = encryptor.TransformFinalBlock(buffer, 0, buffer.Length);
-        var text = HexObfuscateString(cipher, key);
-        var encode = new VigenereEncoding();
-        return encode.Encode(text, key);
+        var salt = payload.AsSpan(0, SaltSize);
+        var nonce = payload.AsSpan(SaltSize, NonceSize);
+        var tag = payload.AsSpan(SaltSize + NonceSize, TagSize);
+        RandomNumberGenerator.Fill(salt);
+        RandomNumberGenerator.Fill(nonce);
+
+        try
+        {
+            using var aes = CreateAesGcm(key, salt);
+            aes.Encrypt(nonce, plaintext, payload.AsSpan(HeaderSize), tag);
+            return Convert.ToBase64String(payload);
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(plaintext);
+        }
     }
 
     /// <summary>
@@ -337,21 +352,44 @@ public static partial class StringUtils
     /// <exception cref="ArgumentNullException"></exception>
     public static string Decrypt(string input, string key)
     {
-        ArgumentNullException.ThrowIfNullOrWhiteSpace(key);
+        ArgumentException.ThrowIfNullOrWhiteSpace(key);
 
-        using var aes = Aes.Create();
-        var keyBytes = Encoding.UTF8.GetBytes(key);
-        aes.Key = new HMACMD5(keyBytes).Hash(key);
-        aes.IV = aes.Key;
-        var encode = new VigenereEncoding();
-        input = encode.Decode(input, key);
-        var buffer = HexObfuscateBytes(input, key);
-        using var decryptor = aes.CreateDecryptor();
-        var cipher = decryptor.TransformFinalBlock(buffer, 0, buffer.Length);
-        return Encoding.UTF8.GetString(cipher);
+        var payload = Convert.FromBase64String(input);
+        if (payload.Length < HeaderSize)
+        {
+            throw new CryptographicException("密文长度不足");
+        }
+
+        var salt = payload.AsSpan(0, SaltSize);
+        var nonce = payload.AsSpan(SaltSize, NonceSize);
+        var tag = payload.AsSpan(SaltSize + NonceSize, TagSize);
+        var plaintext = new byte[payload.Length - HeaderSize];
+
+        try
+        {
+            using var aes = CreateAesGcm(key, salt);
+            aes.Decrypt(nonce, payload.AsSpan(HeaderSize), tag, plaintext);
+            return Encoding.UTF8.GetString(plaintext);
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(plaintext);
+        }
     }
 
-
+    private static AesGcm CreateAesGcm(string key, ReadOnlySpan<byte> salt)
+    {
+        Span<byte> keyBytes = stackalloc byte[32];
+        try
+        {
+            Rfc2898DeriveBytes.Pbkdf2(key, salt, keyBytes, 600_000, HashAlgorithmName.SHA256);
+            return new AesGcm(keyBytes, TagSize);
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(keyBytes);
+        }
+    }
     #endregion
 
     #region Extensions
