@@ -32,7 +32,6 @@ public static class DbContextSaveExtensions
         }
     }
 
-    /// <inheritdoc cref="ForceSaveChange"/>
     public static async Task<int> ForceSaveChangeAsync(this DbContext ctx, int retryCount = 2, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(ctx);
@@ -102,7 +101,6 @@ public static class DbContextSaveExtensions
         }, cancellationToken);
     }
 
-    /// <inheritdoc cref="ExecuteStrategyAsync{T}"/>
     public static Task ExecuteStrategyAsync(this DbContext ctx, Func<CancellationToken, Task> operation, CancellationToken cancellationToken = default)
     {
         return ctx.ExecuteStrategyAsync(async cts =>
@@ -112,7 +110,6 @@ public static class DbContextSaveExtensions
         }, cancellationToken);
     }
 
-    /// <inheritdoc cref="ExecuteStrategyAsync{T}"/>
     public static T ExecuteStrategy<T>(this DbContext ctx, Func<T> operation)
     {
         ArgumentNullException.ThrowIfNull(ctx);
@@ -146,7 +143,6 @@ public static class DbContextSaveExtensions
         });
     }
 
-    /// <inheritdoc cref="ExecuteStrategy{T}"/>
     public static void ExecuteStrategy(this DbContext ctx, Action operation)
     {
         ctx.ExecuteStrategy(() =>

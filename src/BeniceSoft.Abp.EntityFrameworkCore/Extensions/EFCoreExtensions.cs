@@ -45,6 +45,7 @@ public static class EFCoreExtensions
     #endregion
 
     #region ModelBuilder
+
     /// <summary>
     /// 不生成外键关系
     /// </summary>
@@ -309,20 +310,20 @@ public static class EFCoreExtensions
 
         var formats = new[]
         {
-        "MM/dd/yyyy",
-        "MM/dd/yyyy HH:mm:ss",
-        "M/d/yyyy",
-        "M/d/yyyy H:mm:ss",
-        "yyyy-MM-dd",
-        "yyyy-MM-dd HH:mm:ss",
-        "yyyy/MM/dd",
-        "dd/MM/yyyy",
-        "dd/MM/yyyy HH:mm:ss",
-        "yyyyMMdd",
-        "yyyyMMddHHmmss",
-        "O", // ISO 8601
-        "s", // Sortable
-    };
+            "MM/dd/yyyy",
+            "MM/dd/yyyy HH:mm:ss",
+            "M/d/yyyy",
+            "M/d/yyyy H:mm:ss",
+            "yyyy-MM-dd",
+            "yyyy-MM-dd HH:mm:ss",
+            "yyyy/MM/dd",
+            "dd/MM/yyyy",
+            "dd/MM/yyyy HH:mm:ss",
+            "yyyyMMdd",
+            "yyyyMMddHHmmss",
+            "O", // ISO 8601
+            "s", // Sortable
+        };
 
         if (DateTimeOffset.TryParseExact(s, formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out result))
             return result;
@@ -343,16 +344,16 @@ public static class EFCoreExtensions
 
         var formats = new[]
         {
-        "MM/dd/yyyy",
-        "MM/dd/yyyy HH:mm:ss",
-        "M/d/yyyy",
-        "yyyy-MM-dd",
-        "yyyy-MM-dd HH:mm:ss",
-        "yyyy/MM/dd",
-        "dd/MM/yyyy",
-        "O",
-        "s",
-    };
+            "MM/dd/yyyy",
+            "MM/dd/yyyy HH:mm:ss",
+            "M/d/yyyy",
+            "yyyy-MM-dd",
+            "yyyy-MM-dd HH:mm:ss",
+            "yyyy/MM/dd",
+            "dd/MM/yyyy",
+            "O",
+            "s",
+        };
 
         if (DateTime.TryParseExact(s, formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out result))
             return result;
