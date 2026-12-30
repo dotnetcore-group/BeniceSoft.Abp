@@ -14,7 +14,7 @@ public abstract class BeniceSoftAuditedAggregateRoot : BasicAggregateRoot, IBeni
     public virtual string? LastModifierName { get; protected set; }
 
     [DisableAuditing]
-    public virtual string ConcurrencyStamp { get; set; } = null!;
+    public virtual string ConcurrencyStamp { get; set; } = Guid.NewGuid().ToString("N");
 }
 
 [Serializable]
@@ -28,5 +28,5 @@ public abstract class BeniceSoftAuditedAggregateRoot<TKey> : BasicAggregateRoot<
     public virtual string? LastModifierName { get; protected set; }
 
     [DisableAuditing]
-    public virtual string ConcurrencyStamp { get; set; } = null!;
+    public virtual string ConcurrencyStamp { get; set; } = Guid.NewGuid().ToString("N");
 }
