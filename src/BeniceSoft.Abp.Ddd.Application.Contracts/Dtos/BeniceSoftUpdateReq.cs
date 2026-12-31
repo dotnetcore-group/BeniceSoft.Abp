@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Volo.Abp.Domain.Entities;
 
-namespace BeniceSoft.Abp.Ddd.Application.Contracts.Dtos;
+namespace BeniceSoft.Abp.Ddd.Application.Contracts;
 
 public abstract class BeniceSoftUpdateReq : IHasConcurrencyStamp
 {
